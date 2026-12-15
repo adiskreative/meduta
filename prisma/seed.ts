@@ -38,6 +38,22 @@ function wayangThumbUrl(): string {
   return "https://images.unsplash.com/photo-1610173826608-8e2dc30fd461?w=600&q=60";
 }
 
+/**
+ * Thumbnail roman: manifest lib/thumbs-meta.json (roman-<ts>.webp) karena
+ * generate-thumbs menamai file dengan timestamp. Fallback: aset istana Romawi.
+ */
+function romanThumbUrl(): string {
+  try {
+    const meta = JSON.parse(
+      fs.readFileSync(path.resolve("lib/thumbs-meta.json"), "utf8"),
+    ) as { roman?: { file?: string } };
+    if (meta.roman?.file) return `/thumbs/${meta.roman.file}`;
+  } catch {
+    // manifest belum ada (belum pernah generate-thumbs) — pakai fallback
+  }
+  return "/design/roman/palace.webp";
+}
+
 const adapter = new PrismaPg({
   connectionString: process.env.DATABASE_URL,
 });
@@ -220,7 +236,7 @@ async function main() {
     },
     {
       name: "Roman Romance",
-      thumbnailUrl: "/design/roman/palace.webp",
+      thumbnailUrl: romanThumbUrl(),
       componentKey: "roman",
       isPremium: true,
       sampleData: {

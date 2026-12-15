@@ -371,7 +371,7 @@ function Cover({
   const names = `${groomNick ?? "Groom"} & ${brideNick ?? "Bride"}`;
 
   const cover = (
-    <header className="relative z-10 flex min-h-[100svh] w-full flex-col items-center justify-between overflow-hidden px-4 pb-16 pt-6 text-center">
+    <header className="relative z-10 flex min-h-[100svh] w-full flex-col items-center overflow-hidden px-4 pb-16 pt-6 text-center">
       {/* Cahaya lembut di tengah agar teks tetap terbaca di atas foto background */}
       <div
         aria-hidden
