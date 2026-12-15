@@ -38,8 +38,14 @@ export default function PreviewShell({ children }: { children: React.ReactNode }
     const update = () => {
       const isNarrow = window.innerWidth < 640;
       setNarrow(isNarrow);
-      // Skala agar mockup (layar + bingkai) muat setinggi jendela
-      setScale(Math.min(1, (window.innerHeight - 24) / (SCREEN_H + BORDER * 2)));
+      // Skala agar mockup (layar + bingkai) muat di jendela (tinggi & lebar)
+      setScale(
+        Math.min(
+          1,
+          (window.innerHeight - 24) / (SCREEN_H + BORDER * 2),
+          (window.innerWidth - 24) / (SCREEN_W + BORDER * 2),
+        ),
+      );
     };
     update();
     window.addEventListener("resize", update);
@@ -56,7 +62,15 @@ export default function PreviewShell({ children }: { children: React.ReactNode }
     <div
       style={
         isDesktop
-          ? { position: "fixed", inset: 0, background: "#f4f4f5", padding: 10 }
+          ? {
+              position: "fixed",
+              inset: 0,
+              background: "#f4f4f5",
+              padding: 10,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }
           : narrow
             ? {
                 position: "relative",
@@ -79,7 +93,9 @@ export default function PreviewShell({ children }: { children: React.ReactNode }
         style={
           isMockup
             ? { width: bodyW * scale, height: bodyH * scale, flexShrink: 0 }
-            : { width: "100%", height: "100%" }
+            : isDesktop
+              ? { width: "100%", maxWidth: 1280, height: "100%" }
+              : { width: "100%", height: "100%" }
         }
       >
         {/* Chrome perangkat (mockup) / jendela (desktop) / polos (sempit) */}

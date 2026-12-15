@@ -107,7 +107,7 @@ export default function SampleDataForm({
     type?: string;
     area?: boolean;
   }) => (
-    <div>
+    <div className="min-w-0">
       <label
         htmlFor={name}
         className="mb-1.5 block text-sm font-medium text-zinc-700"
@@ -136,7 +136,7 @@ export default function SampleDataForm({
       {state?.errors?.[name] && (
         <p className="mt-1 text-xs text-red-600">{state.errors[name][0]}</p>
       )}
-      <p className="mt-1 text-xs text-zinc-400">
+      <p className="mt-1 break-words text-xs text-zinc-400 [overflow-wrap:anywhere]">
         Bawaan: <span className="italic">{placeholder}</span>
       </p>
     </div>
@@ -169,8 +169,16 @@ export default function SampleDataForm({
           {field({ label: "Bio pria", name: "sample.groom.bio", path: "groom.bio", placeholder: defaults.groom?.bio ?? "" })}
         </div>
 
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {field({ label: "Nama wanita (lengkap)", name: "sample.bride.name", path: "bride.name", placeholder: defaults.bride?.name ?? "" })}
+          {field({ label: "Nama panggilan wanita", name: "sample.bride.nickname", path: "bride.nickname", placeholder: defaults.bride?.nickname ?? "" })}
+          {field({ label: "Orang tua wanita", name: "sample.bride.parentName", path: "bride.parentName", placeholder: defaults.bride?.parentName ?? "" })}
+          {field({ label: "Bio wanita", name: "sample.bride.bio", path: "bride.bio", placeholder: defaults.bride?.bio ?? "" })}
+        </div>
+
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
+            <p className="mb-2 text-sm font-medium text-zinc-700">Foto pria</p>
             <input
               type="hidden"
               id="sample.groom.photoUrl"
@@ -182,17 +190,8 @@ export default function SampleDataForm({
               currentUrl={v("groom.photoUrl") || defaults.groom?.photoUrl}
             />
           </div>
-        </div>
-
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {field({ label: "Nama wanita (lengkap)", name: "sample.bride.name", path: "bride.name", placeholder: defaults.bride?.name ?? "" })}
-          {field({ label: "Nama panggilan wanita", name: "sample.bride.nickname", path: "bride.nickname", placeholder: defaults.bride?.nickname ?? "" })}
-          {field({ label: "Orang tua wanita", name: "sample.bride.parentName", path: "bride.parentName", placeholder: defaults.bride?.parentName ?? "" })}
-          {field({ label: "Bio wanita", name: "sample.bride.bio", path: "bride.bio", placeholder: defaults.bride?.bio ?? "" })}
-        </div>
-
-        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
+            <p className="mb-2 text-sm font-medium text-zinc-700">Foto wanita</p>
             <input
               type="hidden"
               id="sample.bride.photoUrl"
@@ -270,7 +269,7 @@ export default function SampleDataForm({
                   path: `events.${n - 1}.title`,
                   placeholder: defaults.events?.[n - 1]?.title ?? "",
                 })}
-                <div>
+                <div className="min-w-0">
                   <label
                     htmlFor={`sample.eventDate${n}`}
                     className="mb-1.5 block text-sm font-medium text-zinc-700"
@@ -284,13 +283,13 @@ export default function SampleDataForm({
                     defaultValue={toInputDate(
                       v(`events.${n - 1}.date`) || defaults.events?.[n - 1]?.date,
                     )}
-                    className="w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-900 outline-none transition focus:border-rose-400 focus:ring-2 focus:ring-rose-100"
+                    className="w-full min-w-0 rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-900 outline-none transition focus:border-rose-400 focus:ring-2 focus:ring-rose-100"
                   />
-                  <p className="mt-1 text-xs text-zinc-400">
+                  <p className="mt-1 break-words text-xs text-zinc-400 [overflow-wrap:anywhere]">
                     Bawaan: <span className="italic">{formatDateID(defaults.events?.[n - 1]?.date)}</span>
                   </p>
                 </div>
-                <div>
+                <div className="min-w-0">
                   <label
                     htmlFor={`sample.eventTime${n}`}
                     className="mb-1.5 block text-sm font-medium text-zinc-700"
@@ -303,9 +302,9 @@ export default function SampleDataForm({
                     type="text"
                     defaultValue={v(`events.${n - 1}.time`) || defaults.events?.[n - 1]?.time}
                     placeholder="08.00 - 10.00 WIB"
-                    className="w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder-zinc-400 outline-none transition focus:border-rose-400 focus:ring-2 focus:ring-rose-100"
+                    className="w-full min-w-0 rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder-zinc-400 outline-none transition focus:border-rose-400 focus:ring-2 focus:ring-rose-100"
                   />
-                  <p className="mt-1 text-xs text-zinc-400">
+                  <p className="mt-1 break-words text-xs text-zinc-400 [overflow-wrap:anywhere]">
                     Contoh: <span className="italic">08.00 - 10.00 WIB</span>
                   </p>
                 </div>

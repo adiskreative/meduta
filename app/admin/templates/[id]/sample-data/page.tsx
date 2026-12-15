@@ -28,15 +28,15 @@ export default async function AdminTemplateSampleDataPage({
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 items-center gap-3">
           <Link
             href="/admin/templates"
-            className="rounded-lg border border-zinc-300 p-2 text-zinc-500 transition hover:bg-zinc-50"
+            className="shrink-0 rounded-lg border border-zinc-300 p-2 text-zinc-500 transition hover:bg-zinc-50"
           >
             <ArrowLeft className="h-4 w-4" />
           </Link>
-          <div>
-            <h1 className="text-2xl font-bold text-zinc-900">
+          <div className="min-w-0">
+            <h1 className="text-xl font-bold text-zinc-900 sm:text-2xl">
               Data Contoh &quot;{template.name}&quot;
             </h1>
             <p className="mt-1 text-sm text-zinc-500">
@@ -48,7 +48,7 @@ export default async function AdminTemplateSampleDataPage({
         <Link
           href={`/preview/${template.componentKey}`}
           target="_blank"
-          className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-300 px-4 py-2.5 text-sm font-medium text-zinc-700 transition hover:bg-zinc-50"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-zinc-300 px-4 py-2.5 text-sm font-medium text-zinc-700 transition hover:bg-zinc-50"
         >
           <ExternalLink className="h-4 w-4" />
           Pratinjau
