@@ -6,8 +6,9 @@ import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
-function normalizeTimeValue(value: string | null): string {
-  return (value ?? "").trim().replace(/\s+(WIB|WITA|WIT)$/i, "");
+function normalizeTimeValue(value: FormDataEntryValue | null): string {
+  if (typeof value !== "string") return "";
+  return value.trim().replace(/\s+(WIB|WITA|WIT)$/i, "");
 }
 
 function combineTimeAndZone(
