@@ -1,5 +1,7 @@
 "use client";
 
+import PaymentProviderLogo from "@/components/PaymentProviderLogo";
+
 import { useEffect, useState } from "react";
 import {
   CalendarDays,
@@ -1075,7 +1077,8 @@ function GiftsSection({
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
           {gifts.map((g) => (
             <div key={g.id} className="pp-card-solid relative rounded-3xl p-6">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#E8B54D]">
+              <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#E8B54D]">
+                <PaymentProviderLogo provider={g.providerLogo ?? g.provider} size="sm" />
                 {g.provider}
               </span>
               <h4 className="my-1 font-mono text-2xl font-bold text-white">

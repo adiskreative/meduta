@@ -3,10 +3,13 @@
 import { useActionState, useState } from "react";
 import { Save, Eye, Plus, Trash2 } from "lucide-react";
 import { saveGifts, GiftState } from "@/lib/actions/content";
+import { PAYMENT_PROVIDERS } from "@/lib/payment-providers";
+import PaymentProviderLogo from "@/components/PaymentProviderLogo";
 
 type GiftItem = {
   id: string;
   provider?: string;
+  providerLogo?: string;
   name?: string;
   accountNumber?: string;
   holderName?: string;
@@ -31,6 +34,13 @@ export default function GiftForm({
   }
   function remove(id: string) {
     setItems((prev) => prev.filter((e) => e.id !== id));
+  }
+  function changeProvider(id: string, provider: string) {
+    setItems((prev) =>
+      prev.map((item) =>
+        item.id === id ? { ...item, provider, providerLogo: provider } : item,
+      ),
+    );
   }
 
   const inputClass = (hasError?: boolean) =>
@@ -92,13 +102,28 @@ export default function GiftForm({
               <input name="gift.id[]" type="hidden" value={item.id} />
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <input
-                    name="gift.provider[]"
-                    type="text"
-                    placeholder="Penyedia (cth: BCA / GoPay)"
-                    defaultValue={item.provider ?? ""}
-                    className={inputClass()}
-                  />
+                  <div className="flex gap-2">
+                    <PaymentProviderLogo provider={item.providerLogo ?? item.provider} />
+                    <select
+                      name="gift.provider[]"
+                      defaultValue={item.provider ?? ""}
+                      onChange={(event) => changeProvider(item.id, event.target.value)}
+                      className={inputClass()}
+                    >
+                      <option value="">Pilih bank / e-wallet</option>
+                      {item.provider &&
+                        !PAYMENT_PROVIDERS.includes(
+                          item.provider as (typeof PAYMENT_PROVIDERS)[number],
+                        ) && (
+                          <option value={item.provider}>{item.provider}</option>
+                        )}
+                      {PAYMENT_PROVIDERS.map((provider) => (
+                        <option key={provider} value={provider}>
+                          {provider}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                 </div>
                 <div>
                   <input

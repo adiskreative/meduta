@@ -1,5 +1,7 @@
 "use client";
 
+import PaymentProviderLogo from "@/components/PaymentProviderLogo";
+
 import { useEffect, useState } from "react";
 import {
   ArrowRight,
@@ -1133,7 +1135,7 @@ function GiftsSection({
             <div key={g.id} className="relative space-y-4 border border-[#111111]/20 bg-[#F9F8F3] p-8">
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-2 font-[family-name:var(--font-display)] text-2xl font-bold">
-                  <Landmark className="h-5 w-5 text-[#66635F]" />
+                  <PaymentProviderLogo provider={g.providerLogo ?? g.provider} size="sm" />
                   {g.provider}
                 </span>
                 <span className="text-[10px] uppercase tracking-[0.2em] text-[#66635F]">

@@ -1,5 +1,7 @@
 "use client";
 
+import PaymentProviderLogo from "@/components/PaymentProviderLogo";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   BookOpen,
@@ -1383,9 +1385,10 @@ function Kado({ gifts }: { gifts: NonNullable<TemplateProps["data"]["gifts"]> })
                     {g.provider.charAt(0).toUpperCase()}
                   </span>
                   <div>
-                    <p className="font-[family-name:var(--font-serif-elegant)] text-lg" style={{ color: SN.brown }}>
-                      {g.provider}
-                    </p>
+                    <div className="flex items-center gap-2">
+                      <PaymentProviderLogo provider={g.providerLogo ?? g.provider} size="sm" />
+                      <p className="font-[family-name:var(--font-serif-elegant)] text-lg" style={{ color: SN.brown }}>{g.provider}</p>
+                    </div>
                     {g.name && <p className="text-xs opacity-70">{g.name}</p>}
                   </div>
                 </div>

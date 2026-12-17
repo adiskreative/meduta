@@ -6,7 +6,6 @@ import {
   MapPin,
   Clock,
   Heart,
-  Landmark,
   ExternalLink,
   ChevronDown,
   AtSign,
@@ -31,6 +30,7 @@ import {
   type WishItem,
 } from "./types";
 import { getBackgroundUrl, getGatePhotoUrl, resolveGatePhoto } from "@/lib/decoration";
+import PaymentProviderLogo from "@/components/PaymentProviderLogo";
 
 const ACCENT = "bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-700 hover:to-emerald-600 shadow-lg shadow-emerald-600/25";
 const BORDER = "border-emerald-200 bg-emerald-50/40 focus:border-emerald-500 focus:ring-emerald-100";
@@ -886,9 +886,10 @@ function GiftsSection({
               className="rounded-[1.5rem] border border-amber-200/70 bg-white/90 p-7 text-left shadow-xl shadow-emerald-900/5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-300 hover:shadow-2xl hover:shadow-emerald-900/10"
             >
               <div className="flex items-center gap-3">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber-100 to-amber-200/70 text-amber-700">
-                  <Landmark className="h-5 w-5" />
-                </span>
+                <PaymentProviderLogo
+                  provider={g.providerLogo ?? g.provider}
+                  size="md"
+                />
                 <div>
                   <p className="font-[family-name:var(--font-display)] font-semibold text-zinc-900">{g.provider}</p>
                   {g.name && <p className="text-xs text-zinc-500">{g.name}</p>}

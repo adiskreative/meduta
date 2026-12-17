@@ -1,5 +1,8 @@
 "use client";
 
+import PaymentProviderLogo from "@/components/PaymentProviderLogo";
+import { hasPaymentProviderLogo } from "@/lib/payment-providers";
+
 import { useEffect, useMemo, useState } from "react";
 import {
   CalendarDays,
@@ -940,12 +943,15 @@ function GiftsSection({
               key={g.id}
               className={`bo-reveal${i % 2 === 1 ? " bo-r" : ""} flex flex-col items-center rounded-2xl border border-[#E2DAD0] bg-white/70 p-6 text-center shadow-sm backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-[#8A9A86] hover:shadow-md`}
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#8A9A86]/15 text-[#556B2F]">
-                <Landmark className="h-5 w-5" />
-              </span>
-              <p className="mt-3 font-[family-name:var(--font-serif-elegant)] text-lg font-bold text-[#556B2F]">
-                {g.provider}
-              </p>
+              {!hasPaymentProviderLogo(g.providerLogo ?? g.provider) && (
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#8A9A86]/15 text-[#556B2F]">
+                  <Landmark className="h-5 w-5" />
+                </span>
+              )}
+              <div className="mt-3 flex items-center justify-center gap-2">
+                <PaymentProviderLogo provider={g.providerLogo ?? g.provider} size="sm" />
+                <p className="font-[family-name:var(--font-serif-elegant)] text-lg font-bold text-[#556B2F]">{g.provider}</p>
+              </div>
               {g.name && <p className="text-xs text-[#8C7A6B]">{g.name}</p>}
               <div className="mt-3 rounded-xl border border-[#E2DAD0] bg-[#F4EFEA] px-4 py-2 font-mono text-sm font-bold tracking-wider text-[#4A473F]">
                 {g.accountNumber}

@@ -1,5 +1,7 @@
 "use client";
 
+import PaymentProviderLogo from "@/components/PaymentProviderLogo";
+
 import { useEffect, useRef, useState } from "react";
 import {
   CalendarDays,
@@ -633,9 +635,10 @@ function WayangShell({
                   <small className="text-[11px] uppercase tracking-[0.2em]" style={{ color: GOLD }}>
                     {i === 0 ? "BANK" : g.provider || "E-WALLET"}
                   </small>
-                  <p>
-                    <b>{g.provider}</b>
-                  </p>
+                  <div className="flex items-center gap-2">
+                    <PaymentProviderLogo provider={g.providerLogo ?? g.provider} size="sm" />
+                    <p><b>{g.provider}</b></p>
+                  </div>
                   <p className="n">{g.accountNumber}</p>
                   {g.holderName ? <p>a.n. {g.holderName}</p> : null}
                   <div className="mt-3">

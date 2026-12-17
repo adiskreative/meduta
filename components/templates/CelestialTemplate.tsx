@@ -1,5 +1,8 @@
 "use client";
 
+import PaymentProviderLogo from "@/components/PaymentProviderLogo";
+import { hasPaymentProviderLogo } from "@/lib/payment-providers";
+
 import { useEffect, useRef, useState } from "react";
 import {
   Moon,
@@ -1014,11 +1017,14 @@ function GiftSection({
               key={gift.id}
               className="cs-reveal space-y-4 rounded-2xl border border-amber-300/20 bg-slate-900/80 p-6 text-center transition-colors hover:border-amber-300/50"
             >
-              <Landmark className="mx-auto h-6 w-6 text-amber-300" />
+              {!hasPaymentProviderLogo(gift.providerLogo ?? gift.provider) && (
+                <Landmark className="mx-auto h-6 w-6 text-amber-300" />
+              )}
               <div className="space-y-1">
-                <p className="font-[family-name:var(--font-display)] text-xs uppercase tracking-wider text-slate-400">
-                  {gift.provider}
-                </p>
+                <div className="flex items-center justify-center gap-2">
+                  <PaymentProviderLogo provider={gift.providerLogo ?? gift.provider} size="sm" />
+                  <p className="font-[family-name:var(--font-display)] text-xs uppercase tracking-wider text-slate-400">{gift.provider}</p>
+                </div>
                 <p className="font-mono text-xl font-bold tracking-wider text-amber-200">
                   {gift.accountNumber}
                 </p>

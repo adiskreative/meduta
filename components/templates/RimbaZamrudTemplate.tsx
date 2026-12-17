@@ -1,5 +1,7 @@
 "use client";
 
+import PaymentProviderLogo from "@/components/PaymentProviderLogo";
+
 import Image from "next/image";
 import {
   CalendarDays,
@@ -1145,7 +1147,10 @@ function Gifts({ gifts }: { gifts: NonNullable<TemplateProps["data"]["gifts"]> }
               height={200}
               className="pointer-events-none absolute -right-8 -top-10 w-20 opacity-30"
             />
-            <p className="text-[10px] font-semibold uppercase tracking-[.25em] text-[#CFB27A]">{gift.provider}</p>
+            <div className="flex items-center gap-2">
+              <PaymentProviderLogo provider={gift.providerLogo ?? gift.provider} size="sm" />
+              <p className="text-[10px] font-semibold uppercase tracking-[.25em] text-[#CFB27A]">{gift.provider}</p>
+            </div>
             <p className="mt-3 text-sm font-medium text-[#EEF4EE]">{gift.name}</p>
             <p className="mt-1 select-all text-sm tracking-wider text-[#CFB27A]">{gift.accountNumber}</p>
             {gift.holderName && <p className="mt-1 text-xs text-[#BCD2C3]">a.n. {gift.holderName}</p>}

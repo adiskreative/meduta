@@ -30,15 +30,18 @@ export type SlideItem = { id: string; url: string };
 export type GiftItem = {
   id: string;
   provider: string;
+  providerLogo?: string;
   name: string;
   accountNumber: string;
   holderName: string;
 };
 
 export type InvitationView = {
+  coupleOrder?: "groom-first" | "bride-first";
   eventName?: string;
   eventDate?: string;
   eventTime?: string;
+  eventTimeZone?: "WIB" | "WITA" | "WIT";
   venueName?: string;
   location?: string;
   locationMap?: string;
@@ -163,5 +166,12 @@ export function formatDate(date?: string): string {
 
 export function formatTime(time?: string): string {
   if (!time) return "";
-  return time;
+  const normalized = time.trim();
+  const match = normalized.match(/^(\d{1,2}:\d{1,2})(?:\s+(WIB|WITA|WIT))?$/i);
+  if (!match) return normalized;
+
+  const hours = match[1].split(":")[0].padStart(2, "0");
+  const minutes = match[1].split(":")[1].padStart(2, "0");
+  const zone = match[2]?.toUpperCase();
+  return `${hours}:${minutes}${zone ? ` ${zone}` : ""}`;
 }

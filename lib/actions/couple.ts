@@ -24,6 +24,8 @@ export type CoupleState = {
   success?: boolean;
 };
 
+export type CoupleOrder = "groom-first" | "bride-first";
+
 export async function saveCouple(
   invitationId: string,
   _state: CoupleState | undefined,
@@ -50,6 +52,9 @@ export async function saveCouple(
     instagram: formData.get("bride.instagram"),
     photoUrl: formData.get("bride.photoUrl"),
   });
+  const coupleOrderValue = formData.get("coupleOrder");
+  const coupleOrder: CoupleOrder =
+    coupleOrderValue === "bride-first" ? "bride-first" : "groom-first";
 
   const errors: CoupleState["errors"] = {};
   if (!groom.success) {
@@ -82,6 +87,7 @@ export async function saveCouple(
         ...currentData,
         groom: groom.data,
         bride: bride.data,
+        coupleOrder,
       } as object,
     },
   });

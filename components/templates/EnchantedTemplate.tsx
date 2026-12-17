@@ -1,5 +1,8 @@
 "use client";
 
+import PaymentProviderLogo from "@/components/PaymentProviderLogo";
+import { hasPaymentProviderLogo } from "@/lib/payment-providers";
+
 import { useEffect, useRef, useState } from "react";
 import {
   CalendarDays,
@@ -1110,10 +1113,13 @@ function GiftsSection({
               }`}
             >
               <div className="mb-6 flex items-center justify-between">
-                <span className="text-xl font-bold tracking-wider text-[#3c096c]">
+                <span className="flex items-center gap-2 text-xl font-bold tracking-wider text-[#3c096c]">
+                  <PaymentProviderLogo provider={g.providerLogo ?? g.provider} size="sm" />
                   {g.provider}
                 </span>
-                <Landmark className={`h-8 w-8 ${i % 2 === 0 ? "text-rose-500" : "text-purple-600"}`} />
+                {!hasPaymentProviderLogo(g.providerLogo ?? g.provider) && (
+                  <Landmark className={`h-8 w-8 ${i % 2 === 0 ? "text-rose-500" : "text-purple-600"}`} />
+                )}
               </div>
               <p className="mb-1 text-xs text-gray-500">Nomor Rekening:</p>
               <div className="mb-4 flex items-center justify-between rounded-2xl border border-orange-200/60 bg-white/80 p-4">

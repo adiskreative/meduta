@@ -1,7 +1,9 @@
 export type InvitationData = {
+  coupleOrder?: "groom-first" | "bride-first";
   eventName?: string;
   eventDate?: string;
   eventTime?: string;
+  eventTimeZone?: "WIB" | "WITA" | "WIT";
   location?: string;
   locationMap?: string;
   customMessage?: string;
@@ -53,6 +55,7 @@ export type InvitationData = {
   gifts?: Array<{
     id: string;
     provider: string;
+    providerLogo?: string;
     name: string;
     accountNumber: string;
     holderName: string;

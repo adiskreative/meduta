@@ -1,5 +1,8 @@
 "use client";
 
+import PaymentProviderLogo from "@/components/PaymentProviderLogo";
+import { hasPaymentProviderLogo } from "@/lib/payment-providers";
+
 import { useEffect, useState } from "react";
 import {
   CalendarDays,
@@ -1010,8 +1013,13 @@ function GiftsSection({
           {gifts.map((g) => (
             <div key={g.id} className="zn-reveal space-y-4 p-6" style={{ border: `1px solid ${ZEN.ink}26`, backgroundColor: ZEN.bg }}>
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs uppercase tracking-widest opacity-70">{g.provider}</span>
-                <Landmark className="h-4 w-4" style={{ color: ZEN.sage }} />
+                <span className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest opacity-70">
+                  <PaymentProviderLogo provider={g.providerLogo ?? g.provider} size="sm" />
+                  {g.provider}
+                </span>
+                {!hasPaymentProviderLogo(g.providerLogo ?? g.provider) && (
+                  <Landmark className="h-4 w-4" style={{ color: ZEN.sage }} />
+                )}
               </div>
               <div>
                 <span className="block text-xs opacity-60">Nomor Rekening</span>

@@ -38,6 +38,8 @@ export default async function MempelaiPage() {
   const data = (invitation.data ?? {}) as Record<string, unknown>;
   const groom = (data.groom ?? {}) as Person;
   const bride = (data.bride ?? {}) as Person;
+  const coupleOrder =
+    data.coupleOrder === "bride-first" ? "bride-first" : "groom-first";
 
   return (
     <div className="space-y-6">
@@ -48,7 +50,12 @@ export default async function MempelaiPage() {
         </p>
       </div>
 
-      <CoupleForm invitationId={invitation.id} groom={groom} bride={bride} />
+      <CoupleForm
+        invitationId={invitation.id}
+        groom={groom}
+        bride={bride}
+        defaultCoupleOrder={coupleOrder}
+      />
     </div>
   );
 }

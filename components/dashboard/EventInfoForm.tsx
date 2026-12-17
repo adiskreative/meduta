@@ -9,14 +9,27 @@ type AdditionalEvent = {
   title?: string;
   date?: string;
   time?: string;
+  timeZone?: "WIB" | "WITA" | "WIT";
   location?: string;
   locationMap?: string;
 };
+
+type TimeZone = "WIB" | "WITA" | "WIT";
+
+function splitTimeValue(value: string): { time: string; timeZone: TimeZone } {
+  const match = value.match(/^(\d{2}:\d{2})(?:\s+(WIB|WITA|WIT))?$/i);
+  if (!match) return { time: value, timeZone: "WIB" };
+  return {
+    time: match[1],
+    timeZone: (match[2]?.toUpperCase() as TimeZone) ?? "WIB",
+  };
+}
 
 export default function EventInfoForm({
   invitationId,
   defaultEventDate,
   defaultEventTime,
+  defaultEventTimeZone,
   defaultVenueName,
   defaultLocation,
   defaultLocationMap,
@@ -25,6 +38,7 @@ export default function EventInfoForm({
   invitationId: string;
   defaultEventDate: string;
   defaultEventTime: string;
+  defaultEventTimeZone?: TimeZone;
   defaultVenueName: string;
   defaultLocation: string;
   defaultLocationMap: string;
@@ -36,6 +50,10 @@ export default function EventInfoForm({
     undefined,
   );
   const [events, setEvents] = useState<AdditionalEvent[]>(defaultEvents);
+  const mainTime = splitTimeValue(defaultEventTime);
+  const [eventTimeZone, setEventTimeZone] = useState<TimeZone>(
+    defaultEventTimeZone ?? mainTime.timeZone,
+  );
 
   function addEvent() {
     setEvents((prev) => [...prev, { id: crypto.randomUUID() }]);
@@ -86,13 +104,27 @@ export default function EventInfoForm({
             <label htmlFor="eventTime" className="mb-1.5 block text-sm font-medium text-zinc-700">
               Jam acara
             </label>
-            <input
-              id="eventTime"
-              name="eventTime"
-              type="time"
-              defaultValue={defaultEventTime}
-              className={inputClass(!!state?.errors?.eventTime)}
-            />
+            <div className="grid grid-cols-[minmax(0,1fr)_110px] gap-2">
+              <input
+                id="eventTime"
+                name="eventTime"
+                type="time"
+                defaultValue={mainTime.time}
+                className={inputClass(!!state?.errors?.eventTime)}
+              />
+              <select
+                name="eventTimeZone"
+                value={eventTimeZone}
+                onChange={(event) =>
+                  setEventTimeZone(event.target.value as TimeZone)
+                }
+                className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-sm text-zinc-900 outline-none transition focus:border-rose-400 focus:ring-2 focus:ring-rose-100"
+              >
+                <option value="WIB">WIB</option>
+                <option value="WITA">WITA</option>
+                <option value="WIT">WIT</option>
+              </select>
+            </div>
             {state?.errors?.eventTime && (
               <p className="mt-1 text-xs text-red-600">{state.errors.eventTime[0]}</p>
             )}
@@ -221,12 +253,28 @@ export default function EventInfoForm({
                   <label className="mb-1 block text-xs font-medium text-zinc-500">
                     Jam
                   </label>
-                  <input
-                    name="addlEvent.time[]"
-                    type="time"
-                    defaultValue={event.time ?? ""}
-                    className={inputClass(false)}
-                  />
+                  {(() => {
+                    const additionalTime = splitTimeValue(event.time ?? "");
+                    return (
+                      <div className="grid grid-cols-[minmax(0,1fr)_105px] gap-2">
+                        <input
+                          name="addlEvent.time[]"
+                          type="time"
+                          defaultValue={additionalTime.time}
+                          className={inputClass(false)}
+                        />
+                        <select
+                          name="addlEvent.timeZone[]"
+                          defaultValue={event.timeZone ?? additionalTime.timeZone}
+                          className="w-full rounded-lg border border-zinc-300 bg-white px-2 py-2.5 text-sm text-zinc-900 outline-none transition focus:border-rose-400 focus:ring-2 focus:ring-rose-100"
+                        >
+                          <option value="WIB">WIB</option>
+                          <option value="WITA">WITA</option>
+                          <option value="WIT">WIT</option>
+                        </select>
+                      </div>
+                    );
+                  })()}
                 </div>
                 <div className="sm:col-span-2 flex gap-2">
                   <MapPin className="mt-2.5 h-4 w-4 shrink-0 text-zinc-400" />

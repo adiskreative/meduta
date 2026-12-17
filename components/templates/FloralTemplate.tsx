@@ -1,5 +1,7 @@
 "use client";
 
+import PaymentProviderLogo from "@/components/PaymentProviderLogo";
+
 import { useEffect, useState } from "react";
 import {
   ArrowDown,
@@ -1416,9 +1418,10 @@ function GiftsSection({ gifts }: { gifts: GiftList }) {
               />
               <div className="flex items-start justify-between gap-3 pt-1">
                 <div className="min-w-0">
-                  <p className="text-[9px] uppercase tracking-[0.3em] text-[#C0553F]">
-                    {gift.provider}
-                  </p>
+                  <div className="mb-1 flex items-center gap-2">
+                    <PaymentProviderLogo provider={gift.providerLogo ?? gift.provider} size="sm" />
+                    <p className="text-[9px] uppercase tracking-[0.3em] text-[#C0553F]">{gift.provider}</p>
+                  </div>
                   {gift.name ? (
                     <p className="mt-0.5 truncate text-xs text-[#7C6A5B]">
                       {gift.name}

@@ -1,5 +1,7 @@
 "use client";
 
+import PaymentProviderLogo from "@/components/PaymentProviderLogo";
+
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import {
   ArrowUp,
@@ -1146,7 +1148,10 @@ function GiftsSection({ gifts }: { gifts: NonNullable<TemplateProps["data"]["gif
                 <Heart className="h-5 w-5 text-[#f6d68a]" />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-[10px] font-bold tracking-widest text-[#ffbcd5]">{gift.provider}</p>
+                <div className="mb-2 flex items-center gap-2">
+                  <PaymentProviderLogo provider={gift.providerLogo ?? gift.provider} size="sm" />
+                  <p className="text-[10px] font-bold tracking-widest text-[#ffbcd5]">{gift.provider}</p>
+                </div>
                 <p className="truncate font-semibold text-white">{gift.name}</p>
                 <p className="font-mono text-sm tracking-wide text-[#e7dfff]">{gift.accountNumber}</p>
                 <p className="text-xs text-[#c5b9e8]">a.n. {gift.holderName}</p>

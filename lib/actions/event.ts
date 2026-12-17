@@ -6,6 +6,19 @@ import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
+function normalizeTimeValue(value: string | null): string {
+  return (value ?? "").trim().replace(/\s+(WIB|WITA|WIT)$/i, "");
+}
+
+function combineTimeAndZone(
+  time: string | undefined,
+  zone: "WIB" | "WITA" | "WIT" | undefined,
+): string | undefined {
+  const normalizedTime = normalizeTimeValue(time ?? "");
+  if (!normalizedTime) return undefined;
+  return zone ? `${normalizedTime} ${zone}` : normalizedTime;
+}
+
 const eventSchema = z.object({
   id: z.string().optional(),
   title: z.string().max(120).trim().optional(),
@@ -18,6 +31,7 @@ const eventSchema = z.object({
 const mainSchema = z.object({
   eventDate: z.string().trim().optional(),
   eventTime: z.string().trim().optional(),
+  eventTimeZone: z.enum(["WIB", "WITA", "WIT"]).optional(),
   location: z.string().max(300).trim().optional(),
   locationMap: z.string().max(500).trim().optional(),
   venueName: z.string().max(200).trim().optional(),
@@ -46,7 +60,8 @@ export async function saveEventInfo(
 
   const main = mainSchema.safeParse({
     eventDate: formData.get("eventDate"),
-    eventTime: formData.get("eventTime"),
+    eventTime: normalizeTimeValue(formData.get("eventTime")),
+    eventTimeZone: formData.get("eventTimeZone"),
     location: formData.get("location"),
     locationMap: formData.get("locationMap"),
     venueName: formData.get("venueName"),
@@ -65,6 +80,7 @@ export async function saveEventInfo(
   const titles = parseList("addlEvent.title");
   const dates = parseList("addlEvent.date");
   const times = parseList("addlEvent.time");
+  const timeZones = parseList("addlEvent.timeZone");
   const locations = parseList("addlEvent.location");
   const maps = parseList("addlEvent.locationMap");
 
@@ -74,7 +90,10 @@ export async function saveEventInfo(
         id: crypto.randomUUID(),
         title: titles[i] ?? "",
         date: dates[i] ?? "",
-        time: times[i] ?? "",
+        time: combineTimeAndZone(
+          times[i],
+          timeZones[i] as "WIB" | "WITA" | "WIT" | undefined,
+        ),
         location: locations[i] ?? "",
         locationMap: maps[i] ?? "",
       }),
@@ -90,6 +109,8 @@ export async function saveEventInfo(
   }
 
   const currentData = (invitation.data ?? {}) as Record<string, unknown>;
+  const combinedMainTime =
+    combineTimeAndZone(main.data.eventTime, main.data.eventTimeZone);
 
   await prisma.invitation.update({
     where: { id: invitationId },
@@ -97,6 +118,7 @@ export async function saveEventInfo(
       data: {
         ...currentData,
         ...main.data,
+        eventTime: combinedMainTime,
         events,
       } as object,
     },

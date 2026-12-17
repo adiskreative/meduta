@@ -23,6 +23,7 @@ import { SaveToCalendarButton, useCountdown } from "./SharedWidgets";
 import { formatDate, formatTime, splitAgenda, type TemplateProps } from "./types";
 import type { GalleryItem } from "./types";
 import { getBackgroundUrl, getGatePhotoUrl, resolveGatePhoto } from "@/lib/decoration";
+import PaymentProviderLogo from "@/components/PaymentProviderLogo";
 
 /**
  * Modern Minimal — "Edition No. 01"
@@ -1155,21 +1156,27 @@ function GiftsSection({ gifts }: { gifts: GiftList }) {
               style={{ borderColor: MM.line }}
             >
               <div className="flex items-start justify-between gap-4">
-                <div className="min-w-0">
-                  <p
-                    className="text-[9px] uppercase tracking-[0.3em]"
-                    style={{ color: MM.accent }}
-                  >
-                    {gift.provider}
-                  </p>
-                  <p className="mt-1 font-mono text-lg tracking-[0.1em]">
-                    {gift.accountNumber}
-                  </p>
-                  {gift.holderName ? (
-                    <p className="mt-1 text-xs" style={{ color: MM.muted }}>
-                      a.n. {gift.holderName}
+                <div className="flex min-w-0 items-start gap-3">
+                  <PaymentProviderLogo
+                    provider={gift.providerLogo ?? gift.provider}
+                    size="sm"
+                  />
+                  <div className="min-w-0">
+                    <p
+                      className="text-[9px] uppercase tracking-[0.3em]"
+                      style={{ color: MM.accent }}
+                    >
+                      {gift.provider}
                     </p>
-                  ) : null}
+                    <p className="mt-1 font-mono text-lg tracking-[0.1em]">
+                      {gift.accountNumber}
+                    </p>
+                    {gift.holderName ? (
+                      <p className="mt-1 text-xs" style={{ color: MM.muted }}>
+                        a.n. {gift.holderName}
+                      </p>
+                    ) : null}
+                  </div>
                 </div>
                 <CopyButton text={gift.accountNumber} />
               </div>

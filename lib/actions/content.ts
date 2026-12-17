@@ -125,6 +125,7 @@ export async function saveGallery(
 const giftItemSchema = z.object({
   id: z.string().optional(),
   provider: z.string().max(120).trim().optional(),
+  providerLogo: z.string().max(120).trim().optional(),
   name: z.string().max(120).trim().optional(),
   accountNumber: z.string().max(60).trim().optional(),
   holderName: z.string().max(200).trim().optional(),
@@ -153,6 +154,7 @@ export async function saveGifts(
     giftItemSchema.parse({
       id: crypto.randomUUID(),
       provider: providers[i],
+      providerLogo: providers[i],
       name: names[i],
       accountNumber: accountNumbers[i],
       holderName: holderNames[i],

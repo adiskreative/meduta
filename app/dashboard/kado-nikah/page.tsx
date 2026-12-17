@@ -8,6 +8,7 @@ export const metadata = { title: "Kado Nikah | Meduta" };
 type GiftItem = {
   id: string;
   provider?: string;
+  providerLogo?: string;
   name?: string;
   accountNumber?: string;
   holderName?: string;

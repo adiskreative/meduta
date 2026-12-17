@@ -1,5 +1,7 @@
 "use client";
 
+import PaymentProviderLogo from "@/components/PaymentProviderLogo";
+
 import { useEffect, useState } from "react";
 import {
   ArrowUp,
@@ -747,7 +749,8 @@ function SpotifyShell({
                   >
                     <Gift className="h-6 w-6" />
                   </div>
-                  <span className="block text-[10px] font-bold uppercase tracking-wider" style={{ color: GREEN }}>
+                  <span className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider" style={{ color: GREEN }}>
+                    <PaymentProviderLogo provider={g.providerLogo ?? g.provider} size="sm" />
                     {g.provider}
                   </span>
                   <h4 className="mt-1 text-lg font-bold text-white">{g.name}</h4>

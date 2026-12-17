@@ -1,5 +1,8 @@
 "use client";
 
+import PaymentProviderLogo from "@/components/PaymentProviderLogo";
+import { hasPaymentProviderLogo } from "@/lib/payment-providers";
+
 import { useEffect, useRef, useState } from "react";
 import {
   Play,
@@ -851,7 +854,11 @@ function WedflixShell({
                     className="wf-reveal wf-hover rounded-lg border p-6"
                     style={{ background: CARD, borderColor: "#262626" }}
                   >
-                    {i % 2 === 0 ? (
+                    {hasPaymentProviderLogo(g.providerLogo ?? g.provider) ? (
+                      <div className="mx-auto mb-3 flex justify-center">
+                        <PaymentProviderLogo provider={g.providerLogo ?? g.provider} size="md" />
+                      </div>
+                    ) : i % 2 === 0 ? (
                       <Building2 className="mx-auto mb-3 h-8 w-8" style={{ color: RED }} />
                     ) : (
                       <CreditCard className="mx-auto mb-3 h-8 w-8" style={{ color: RED }} />

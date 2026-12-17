@@ -41,6 +41,8 @@ export default async function InformasiAcaraPage() {
 
   const str = (key: string) =>
     typeof data[key] === "string" ? (data[key] as string) : "";
+  const eventTime = str("eventTime");
+  const eventTimeZone = eventTime.match(/\s(WIB|WITA|WIT)$/i)?.[1]?.toUpperCase();
 
   return (
     <div className="space-y-6">
@@ -54,7 +56,12 @@ export default async function InformasiAcaraPage() {
       <EventInfoForm
         invitationId={invitation.id}
         defaultEventDate={str("eventDate")}
-        defaultEventTime={str("eventTime")}
+        defaultEventTime={eventTime}
+        defaultEventTimeZone={
+          eventTimeZone === "WITA" || eventTimeZone === "WIT"
+            ? eventTimeZone
+            : "WIB"
+        }
         defaultVenueName={str("venueName")}
         defaultLocation={str("location")}
         defaultLocationMap={str("locationMap")}

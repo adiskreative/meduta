@@ -1,5 +1,7 @@
 "use client";
 
+import PaymentProviderLogo from "@/components/PaymentProviderLogo";
+
 import { useEffect, useMemo, useState } from "react";
 import {
   Camera,
@@ -1133,7 +1135,8 @@ function GiftSection({ gifts }: { gifts: NonNullable<TemplateProps["data"]["gift
               className="sb-polaroid relative rounded-xl border p-4 text-left"
               style={{ background: "#fff", borderColor: "rgba(62,47,40,0.1)" }}
             >
-              <span className="block text-lg font-bold" style={{ color: SB.brown }}>
+              <span className="flex items-center gap-2 text-lg font-bold" style={{ color: SB.brown }}>
+                <PaymentProviderLogo provider={g.providerLogo ?? g.provider} size="sm" />
                 {g.provider}
               </span>
               <span

@@ -1,5 +1,8 @@
 "use client";
 
+import PaymentProviderLogo from "@/components/PaymentProviderLogo";
+import { hasPaymentProviderLogo } from "@/lib/payment-providers";
+
 import { useEffect, useState } from "react";
 import {
   CalendarDays,
@@ -801,13 +804,16 @@ function GiftsSection({
             className={`bk-reveal${i % 2 === 1 ? " bk-l" : ""} rounded-3xl border border-white/15 bg-white/[0.07] p-6 text-left backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-300/50 hover:shadow-xl hover:shadow-amber-900/20`}
           >
             <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 text-white shadow-lg shadow-amber-600/30">
-                <Landmark className="h-5 w-5" />
-              </span>
+              {!hasPaymentProviderLogo(g.providerLogo ?? g.provider) && (
+                <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 text-white shadow-lg shadow-amber-600/30">
+                  <Landmark className="h-5 w-5" />
+                </span>
+              )}
               <div>
-                <p className="font-[family-name:var(--font-display)] font-semibold text-white">
-                  {g.provider}
-                </p>
+                <div className="flex items-center gap-2">
+                  <PaymentProviderLogo provider={g.providerLogo ?? g.provider} size="sm" />
+                  <p className="font-[family-name:var(--font-display)] font-semibold text-white">{g.provider}</p>
+                </div>
                 {g.name && <p className="text-xs text-white/60">{g.name}</p>}
               </div>
             </div>

@@ -1,7 +1,7 @@
 "use client";
 
-import { useActionState } from "react";
-import { Save, Eye } from "lucide-react";
+import { useActionState, useState } from "react";
+import { Save, Eye, ArrowUpDown } from "lucide-react";
 import { saveCouple, CoupleState } from "@/lib/actions/couple";
 import PhotoUploader from "./PhotoUploader";
 
@@ -19,11 +19,16 @@ export default function CoupleForm({
   invitationId,
   groom,
   bride,
+  defaultCoupleOrder = "groom-first",
 }: {
   invitationId: string;
   groom: PersonValues;
   bride: PersonValues;
+  defaultCoupleOrder?: "groom-first" | "bride-first";
 }) {
+  const [coupleOrder, setCoupleOrder] = useState<"groom-first" | "bride-first">(
+    defaultCoupleOrder,
+  );
   const boundAction = saveCouple.bind(null, invitationId);
   const [state, formAction, isPending] = useActionState<CoupleState | undefined, FormData>(
     boundAction,
@@ -49,23 +54,69 @@ export default function CoupleForm({
         </div>
       )}
 
+      <div className="flex flex-col gap-3 rounded-2xl border border-zinc-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="text-sm font-semibold text-zinc-900">Urutan Mempelai</p>
+          <p className="mt-0.5 text-xs text-zinc-500">
+            Mengatur posisi mempelai pada tampilan form.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() =>
+            setCoupleOrder((current) =>
+              current === "groom-first" ? "bride-first" : "groom-first",
+            )
+          }
+          className="inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-300 px-4 py-2.5 text-sm font-medium text-zinc-700 transition hover:bg-zinc-50"
+        >
+          <ArrowUpDown className="h-4 w-4" />
+          Tukar posisi
+        </button>
+      </div>
+
+      <input type="hidden" name="coupleOrder" value={coupleOrder} />
+
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <PersonCard
-          title="Mempelai Pria"
-          subtitle="Data calon pengantin pria"
-          prefix="groom"
-          values={groom}
-          errors={state?.errors}
-          inputClass={inputClass}
-        />
-        <PersonCard
-          title="Mempelai Wanita"
-          subtitle="Data calon pengantin wanita"
-          prefix="bride"
-          values={bride}
-          errors={state?.errors}
-          inputClass={inputClass}
-        />
+        {coupleOrder === "groom-first" ? (
+          <>
+            <PersonCard
+              title="Mempelai Pria"
+              subtitle="Data calon pengantin pria"
+              prefix="groom"
+              values={groom}
+              errors={state?.errors}
+              inputClass={inputClass}
+            />
+            <PersonCard
+              title="Mempelai Wanita"
+              subtitle="Data calon pengantin wanita"
+              prefix="bride"
+              values={bride}
+              errors={state?.errors}
+              inputClass={inputClass}
+            />
+          </>
+        ) : (
+          <>
+            <PersonCard
+              title="Mempelai Wanita"
+              subtitle="Data calon pengantin wanita"
+              prefix="bride"
+              values={bride}
+              errors={state?.errors}
+              inputClass={inputClass}
+            />
+            <PersonCard
+              title="Mempelai Pria"
+              subtitle="Data calon pengantin pria"
+              prefix="groom"
+              values={groom}
+              errors={state?.errors}
+              inputClass={inputClass}
+            />
+          </>
+        )}
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
