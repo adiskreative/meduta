@@ -369,6 +369,7 @@ function CelestialShell({
             brideName={bride?.name}
             groomNick={groom?.nickname ?? groom?.name}
             brideNick={bride?.nickname ?? bride?.name}
+            invitedBy={data.invitedBy}
           />
         </main>
       )}
@@ -1090,11 +1091,13 @@ function ClosingSection({
   brideName,
   groomNick,
   brideNick,
+  invitedBy,
 }: {
   groomName?: string;
   brideName?: string;
   groomNick?: string;
   brideNick?: string;
+  invitedBy?: string;
 }) {
   return (
     <section className="relative mx-auto max-w-3xl space-y-8 px-4 pt-8 text-center">
@@ -1110,6 +1113,11 @@ function ClosingSection({
           Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila
           Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kami.
         </p>
+        {invitedBy && (
+          <p className="mx-auto max-w-xl font-[family-name:var(--font-serif-elegant)] text-base text-slate-200">
+            {invitedBy}
+          </p>
+        )}
       </div>
 
       <div className="cs-reveal space-y-2 pt-4">

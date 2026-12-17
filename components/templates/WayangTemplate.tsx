@@ -571,6 +571,11 @@ function WayangShell({
             Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i
             berkenan hadir dan memberikan doa restu.
           </p>
+          {data.invitedBy && (
+            <p className="wy-lead" style={{ marginTop: "0.75rem", fontWeight: 600 }}>
+              {data.invitedBy}
+            </p>
+          )}
           <div className="wy-form">
             <RsvpForm
               invitationId={invitationId}

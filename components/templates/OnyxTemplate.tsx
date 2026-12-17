@@ -336,7 +336,7 @@ function OnyxShell({
 
       <Wishes invitationId={invitationId} wishes={wishes} />
 
-      {data.customMessage ? <MessageSection text={data.customMessage} /> : null}
+      {(data.customMessage || data.invitedBy) ? <MessageSection text={data.customMessage} invitedBy={data.invitedBy} /> : null}
 
       <Footer groomName={groom?.name} brideName={bride?.name} />
 
@@ -1105,14 +1105,21 @@ function Wishes({
 /* ------------------------------------------------------------------ */
 /* 10. PESAN PENUTUP                                                   */
 /* ------------------------------------------------------------------ */
-function MessageSection({ text }: { text: string }) {
+function MessageSection({ text, invitedBy }: { text?: string; invitedBy?: string }) {
   return (
     <section className="relative px-4 py-20 text-center">
       <div className="ox-card ox-reveal mx-auto max-w-lg rounded-[36px] p-8">
         <span className="ox-twinkle mx-auto mb-4 block h-2 w-2 rotate-45" style={{ background: "#F50260" }} />
-        <p className="whitespace-pre-line font-[family-name:var(--font-serif-elegant)] text-lg italic leading-relaxed text-white/85">
-          {text}
-        </p>
+        {text && (
+          <p className="whitespace-pre-line font-[family-name:var(--font-serif-elegant)] text-lg italic leading-relaxed text-white/85">
+            {text}
+          </p>
+        )}
+        {invitedBy && (
+          <p className="mt-4 font-[family-name:var(--font-serif-elegant)] text-sm font-medium text-white/90">
+            {invitedBy}
+          </p>
+        )}
       </div>
     </section>
   );

@@ -210,6 +210,7 @@ export async function updateSampleData(
       .union([z.string().url("URL peta tidak valid").max(500), z.literal("")])
       .optional(),
     "sample.customMessage": z.string().max(2000).trim().optional(),
+    "sample.invitedBy": z.string().max(200).trim().optional(),
     "sample.quoteTitle": z.string().max(120).trim().optional(),
     "sample.quoteText": z.string().max(900).trim().optional(),
     "sample.quoteSource": z.string().max(120).trim().optional(),
@@ -273,6 +274,7 @@ export async function updateSampleData(
     ...(str(d["sample.location"]) ? { location: str(d["sample.location"]) } : {}),
     ...(str(d["sample.locationMap"]) ? { locationMap: str(d["sample.locationMap"]) } : {}),
     ...(str(d["sample.customMessage"]) ? { customMessage: str(d["sample.customMessage"]) } : {}),
+    ...(str(d["sample.invitedBy"]) ? { invitedBy: str(d["sample.invitedBy"]) } : {}),
     ...(str(d["sample.quoteTitle"]) ? { quoteTitle: str(d["sample.quoteTitle"]) } : {}),
     ...(str(d["sample.quoteText"]) ? { quoteText: str(d["sample.quoteText"]) } : {}),
     ...(str(d["sample.quoteSource"]) ? { quoteSource: str(d["sample.quoteSource"]) } : {}),
@@ -376,7 +378,7 @@ export async function updateSampleData(
   // modul dekorasi) dipertahankan agar tidak ikut terhapus saat menyimpan.
   const MANAGED_KEYS = new Set([
     "eventName", "eventDate", "eventTime", "venueName", "location",
-    "locationMap", "customMessage", "quoteTitle", "quoteText", "quoteSource",
+    "locationMap", "customMessage", "invitedBy", "quoteTitle", "quoteText", "quoteSource",
     "groom", "bride", "gifts", "gatePhotoUrl", "guestName", "events",
   ]);
   const previous =

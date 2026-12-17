@@ -45,6 +45,9 @@ export default async function PengaturanUmumPage() {
         defaultCustomMessage={
           typeof data?.customMessage === "string" ? data.customMessage : ""
         }
+        defaultInvitedBy={
+          typeof data?.invitedBy === "string" ? data.invitedBy : ""
+        }
         defaultQuoteTitle={
           typeof data?.quoteTitle === "string" ? data.quoteTitle : ""
         }

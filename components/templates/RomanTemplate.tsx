@@ -263,7 +263,7 @@ function RomanShell({
       <WishesSection invitationId={invitationId} wishes={wishes} />
 
       {/* Pesan Penutup & Sunset Getaway Car */}
-      <ClosingSection text={data.customMessage} />
+      <ClosingSection text={data.customMessage} invitedBy={data.invitedBy} />
 
       {/* Footer dengan Border Bunga */}
       <Footer groomName={groom?.name} brideName={bride?.name} />
@@ -1246,7 +1246,7 @@ function WishesSection({
 /* ------------------------------------------------------------------ */
 /* 11. PESAN PENUTUP & SUNSET GETAWAY CAR                             */
 /* ------------------------------------------------------------------ */
-function ClosingSection({ text }: { text?: string }) {
+function ClosingSection({ text, invitedBy }: { text?: string; invitedBy?: string }) {
   const closingMsg =
     text ??
     "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir serta memberikan doa restu bagi lembaran baru kehidupan kami.";
@@ -1271,6 +1271,11 @@ function ClosingSection({ text }: { text?: string }) {
         <p className="mt-3 whitespace-pre-line font-[family-name:var(--font-serif-elegant)] text-sm italic leading-relaxed text-[#6B554D]">
           {closingMsg}
         </p>
+        {invitedBy && (
+          <p className="mt-4 font-[family-name:var(--font-serif-elegant)] text-sm font-medium text-[#2A1B18]">
+            {invitedBy}
+          </p>
+        )}
 
         <p className="mt-5 font-[family-name:var(--font-script)] text-3xl text-[#7A2021]">
           With Love, Newlyweds

@@ -63,6 +63,7 @@ export default function GeneralSettingsForm({
   defaultSlug,
   slugChangeCount,
   defaultCustomMessage,
+  defaultInvitedBy,
   defaultQuoteTitle,
   defaultQuoteText,
   defaultQuoteSource,
@@ -74,6 +75,7 @@ export default function GeneralSettingsForm({
   defaultSlug: string;
   slugChangeCount: number;
   defaultCustomMessage: string;
+  defaultInvitedBy: string;
   defaultQuoteTitle: string;
   defaultQuoteText: string;
   defaultQuoteSource: string;
@@ -209,6 +211,31 @@ export default function GeneralSettingsForm({
             {state.errors.customMessage[0]}
           </p>
         )}
+
+        <div className="mt-4">
+          <label
+            htmlFor="invitedBy"
+            className="mb-1.5 block text-sm font-medium text-zinc-700"
+          >
+            Hormat Kami Yang Mengundang (opsional)
+          </label>
+          <input
+            id="invitedBy"
+            name="invitedBy"
+            type="text"
+            defaultValue={defaultInvitedBy}
+            placeholder="Contoh: Keluarga Besar Bpk. Ahmad & Ibu Siti"
+            className={inputClass(!!state?.errors?.invitedBy)}
+          />
+          <p className="mt-1 text-xs text-zinc-500">
+            Ditampilkan di bagian penutup undangan, di bawah kalimat kehormatan.
+          </p>
+          {state?.errors?.invitedBy && (
+            <p className="mt-1 text-xs text-red-600">
+              {state.errors.invitedBy[0]}
+            </p>
+          )}
+        </div>
       </div>
 
       <div className="rounded-2xl border border-zinc-200 bg-white p-6">

@@ -263,7 +263,7 @@ function FloralShell({
 
           <WishesSection invitationId={invitationId} wishes={wishes} />
 
-          <Footer groomNick={groomNick} brideNick={brideNick} />
+          <Footer groomNick={groomNick} brideNick={brideNick} invitedBy={data.invitedBy} />
         </main>
       )}
 
@@ -1496,9 +1496,11 @@ function WishesSection({
 function Footer({
   groomNick,
   brideNick,
+  invitedBy,
 }: {
   groomNick?: string;
   brideNick?: string;
+  invitedBy?: string;
 }) {
   return (
     <footer className="relative overflow-hidden bg-[#0F3B2B] px-6 py-16 text-center text-[#FFF8EE]">
@@ -1529,6 +1531,9 @@ function Footer({
         <p className="mt-3 text-sm leading-relaxed text-white/60">
           Terima kasih atas doa &amp; kehadiran Anda
         </p>
+        {invitedBy && (
+          <p className="mt-2 text-sm font-medium text-white/80">{invitedBy}</p>
+        )}
 
         <div className="mt-9 flex items-center justify-center gap-3">
           <span className="h-px w-12 bg-[#F7D9A0]/40" />

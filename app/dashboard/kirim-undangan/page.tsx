@@ -63,6 +63,15 @@ export default async function KirimUndanganPage() {
           shareToken={invitation.shareToken ?? ""}
           invitationSlug={invitation.slug}
           appUrl={appUrl}
+          coupleNames={(() => {
+            const d = (invitation.data ?? {}) as Record<string, unknown>;
+            const groom = (d.groom ?? {}) as Record<string, unknown>;
+            const bride = (d.bride ?? {}) as Record<string, unknown>;
+            const groomName = (typeof groom.nickname === "string" && groom.nickname) || (typeof groom.name === "string" && groom.name) || "";
+            const brideName = (typeof bride.nickname === "string" && bride.nickname) || (typeof bride.name === "string" && bride.name) || "";
+            const names = [groomName, brideName].filter(Boolean);
+            return names.length > 0 ? names.join(" & ") : undefined;
+          })()}
         />
 
         <SendInvitationForm

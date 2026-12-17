@@ -427,7 +427,7 @@ function EnchantedShell({
 
       {data.customMessage ? <MessageSection text={data.customMessage} /> : null}
 
-      <Footer groomName={groom?.name} brideName={bride?.name} />
+      <Footer groomName={groom?.name} brideName={bride?.name} invitedBy={data.invitedBy} />
 
       {/* FAB musik + tombol kembali ke atas */}
       {data.musicUrl && music ? (
@@ -1246,9 +1246,11 @@ function MessageSection({ text }: { text: string }) {
 function Footer({
   groomName,
   brideName,
+  invitedBy,
 }: {
   groomName?: string;
   brideName?: string;
+  invitedBy?: string;
 }) {
   return (
     <footer className="en-reveal relative z-10 border-t border-orange-300/30 px-4 py-20 text-center">
@@ -1267,6 +1269,9 @@ function Footer({
           Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada
           kami.&rdquo;
         </p>
+        {invitedBy && (
+          <p className="text-sm font-medium text-purple-800">{invitedBy}</p>
+        )}
 
         <div className="pt-6">
           <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#3c096c]">

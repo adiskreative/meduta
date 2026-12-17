@@ -218,7 +218,7 @@ function SenjaShell({
 
         <Ucapan invitationId={invitationId} wishes={wishes} />
 
-        <Closing brideNick={brideNick} groomNick={groomNick} photo={closingPhoto} />
+        <Closing brideNick={brideNick} groomNick={groomNick} photo={closingPhoto} invitedBy={data.invitedBy} />
       </main>
 
       <SenjaFooter brideNick={brideNick} groomNick={groomNick} />
@@ -1537,10 +1537,12 @@ function Closing({
   brideNick,
   groomNick,
   photo,
+  invitedBy,
 }: {
   brideNick: string;
   groomNick: string;
   photo?: string;
+  invitedBy?: string;
 }) {
   return (
     <section className="relative grid min-h-[560px] place-items-center overflow-hidden py-20 md:py-24" style={{ backgroundColor: SN.brown, color: SN.cream }}>
@@ -1590,6 +1592,11 @@ function Closing({
           <br />
           kami ucapkan terimakasih&rdquo;
         </p>
+        {invitedBy && (
+          <p className="sj-reveal mt-4 text-sm font-medium tracking-wide" style={{ color: "#F6EFEA" }}>
+            {invitedBy}
+          </p>
+        )}
         <p className="sj-reveal mt-6 text-[11px] uppercase tracking-[0.4em]" style={{ color: "#EBD9CB" }}>
           Hormat Kami
         </p>

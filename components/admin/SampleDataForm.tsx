@@ -18,6 +18,7 @@ type Defaults = Pick<
   | "location"
   | "locationMap"
   | "customMessage"
+  | "invitedBy"
   | "quoteTitle"
   | "quoteText"
   | "quoteSource"
@@ -218,8 +219,9 @@ export default function SampleDataForm({
           {field({ label: "Alamat", name: "sample.location", path: "location", placeholder: defaults.location ?? "" })}
           {field({ label: "URL Google Maps", name: "sample.locationMap", path: "locationMap", placeholder: defaults.locationMap ?? "", type: "url" })}
         </div>
-        <div className="mt-4">
+        <div className="mt-4 space-y-4">
           {field({ label: "Pesan pembuka", name: "sample.customMessage", path: "customMessage", placeholder: defaults.customMessage ?? "", area: true })}
+          {field({ label: "Hormat Kami Yang Mengundang (opsional)", name: "sample.invitedBy", path: "invitedBy", placeholder: defaults.invitedBy ?? "Contoh: Keluarga Besar Bpk. ... & Ibu ..." })}
         </div>
       </div>
 

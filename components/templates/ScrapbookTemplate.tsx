@@ -356,6 +356,7 @@ function ScrapbookShell({
             photo={gallery[1]?.url ?? gallery[0]?.url}
             groomChildOf={groom?.childOf ?? groom?.parentName}
             brideChildOf={bride?.childOf ?? bride?.parentName}
+            invitedBy={data.invitedBy}
           />
         </main>
       )}
@@ -1165,12 +1166,14 @@ function ClosingSection({
   photo,
   groomChildOf,
   brideChildOf,
+  invitedBy,
 }: {
   groomNick: string;
   brideNick: string;
   photo?: string;
   groomChildOf?: string;
   brideChildOf?: string;
+  invitedBy?: string;
 }) {
   const families = useMemo(
     () => [groomChildOf, brideChildOf].filter(Boolean).join(" & "),
@@ -1198,6 +1201,11 @@ function ClosingSection({
           &ldquo;Atas kehadiran dan doa restu Bapak/Ibu/Saudara/i sekalian, kami
           mengucapkan terima kasih yang mendalam.&rdquo;
         </p>
+        {invitedBy && (
+          <p className="mt-3 text-sm font-medium" style={{ color: SB.brown }}>
+            {invitedBy}
+          </p>
+        )}
         <div className="mt-6">
           <span className="sb-hand block text-3xl font-bold" style={{ color: SB.terracotta }}>
             {groomNick} &amp; {brideNick}

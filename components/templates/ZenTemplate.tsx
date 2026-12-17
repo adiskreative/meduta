@@ -252,6 +252,7 @@ function ZenShell({
             <RsvpSection
               invitationId={invitationId}
               guestName={guestName}
+              invitedBy={data.invitedBy}
             />
 
             {gifts.length > 0 ? <GiftsSection gifts={gifts} /> : null}
@@ -956,9 +957,11 @@ function GallerySection({
 function RsvpSection({
   invitationId,
   guestName,
+  invitedBy,
 }: {
   invitationId: string;
   guestName?: string;
+  invitedBy?: string;
 }) {
   return (
     <section className="border-b px-6 py-24 md:px-16" style={{ borderColor: `${ZEN.ink}1A` }}>
@@ -967,6 +970,11 @@ function RsvpSection({
         <p className="-mt-10 mb-12 text-center font-[family-name:var(--font-serif-elegant)] text-xs opacity-60">
           Kehadiran Anda adalah kebahagiaan dan kehormatan besar bagi kami.
         </p>
+        {invitedBy && (
+          <p className="-mt-8 mb-12 text-center font-[family-name:var(--font-serif-elegant)] text-sm text-[#23211E]">
+            {invitedBy}
+          </p>
+        )}
         <div className="zn-reveal p-8" style={{ border: `1px solid ${ZEN.ink}26`, backgroundColor: ZEN.bg }}>
           <RsvpForm
             invitationId={invitationId}

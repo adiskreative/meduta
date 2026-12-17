@@ -9,12 +9,15 @@ export default function WhatsAppShareForm({
   shareToken,
   invitationSlug,
   appUrl,
+  coupleNames,
 }: {
   /** Token rahasia panel share — antar actions melalui token, bukan session,
    * sehingga panel bisa dipakai tanpa login. */
   shareToken: string;
   invitationSlug: string;
   appUrl: string;
+  /** Nama kedua mempelai untuk penutup pesan (opsional). */
+  coupleNames?: string;
 }) {
   const [name, setName] = useState("");
   const [copied, setCopied] = useState(false);
@@ -29,25 +32,34 @@ export default function WhatsAppShareForm({
   )}`;
 
   function buildMessage(): string {
-    return [
-      `Assalamu'alaikum wr. wb.
-      
-      Kepada Yth:
-      Bapak/Ibu 
-      
-      ${trimmedName},`,
-      "",
+    const guest = trimmedName || "Bapak/Ibu/Saudara/i";
+    const signer = coupleNames?.trim() || "Kedua Mempelai";
 
-      "Dengan penuh rasa syukur, kami mengundang bapak/ibu untuk menghadiri acara pernikahan kami. Berikut Link undangan digital yang bisa Bapak/Ibu akses:",
+    return [
+      "Kepada Yth.",
+      "Bapak/Ibu/Saudara/i",
+      guest,
+      "__________________________",
       "",
+      "*Assalamu'alaikum Wr. Wb.*",
+      "",
+      "_Bismillahirrahmanirrahim._",
+      "Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i, teman sekaligus sahabat, untuk menghadiri acara pernikahan kami.",
+      "",
+      "Berikut klik link untuk info lengkap dari acara kami :",
       digitalLink,
       "",
-      "Terima kasih 🙏",
-
-      "Wassalamu'alaikum wr. wb.",
-
-      "mohon maaf 🙏 apabila ada kesalahan dalam penulisan nama atau gelar. Semoga Bapak/Ibu berkenan hadir dan memberikan doa restu.",
-      
+      "Merupakan suatu kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan untuk hadir dan memberikan doa restu.",
+      "",
+      "",
+      "*Wassalamu'alaikum Wr. Wb.*",
+      "",
+      "Terima Kasih..",
+      "",
+      "Hormat kami,",
+      `*${signer}*`,
+      "__________________________",
+      "_Simpan nomor jika link tidak dapat disentuh atau salin link ke chrome untuk membuka undangan_",
     ].join("\n");
   }
 

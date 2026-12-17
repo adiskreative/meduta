@@ -229,7 +229,7 @@ function MinimalShell({
 
             <WishesSection invitationId={invitationId} wishes={wishes} />
 
-            <Footer groomNick={groomNick} brideNick={brideNick} />
+            <Footer groomNick={groomNick} brideNick={brideNick} invitedBy={data.invitedBy} />
           </main>
         )}
       </div>
@@ -1231,9 +1231,11 @@ function WishesSection({
 function Footer({
   groomNick,
   brideNick,
+  invitedBy,
 }: {
   groomNick?: string;
   brideNick?: string;
+  invitedBy?: string;
 }) {
   return (
     <footer className="px-6 py-20 text-center text-[#F6F4EF]" style={{ backgroundColor: MM.ink }}>
@@ -1250,6 +1252,9 @@ function Footer({
       <p className="mt-3 text-xs leading-relaxed text-white/50">
         Terima kasih atas doa &amp; kehadiran Anda
       </p>
+      {invitedBy && (
+        <p className="mt-2 text-xs font-medium text-white/70">{invitedBy}</p>
+      )}
       <div className="mx-auto mt-10 h-px w-10 bg-white/20" />
       <p className="mt-6 text-[9px] uppercase tracking-[0.35em] text-white/30">
         Meduta — {new Date().getFullYear()}

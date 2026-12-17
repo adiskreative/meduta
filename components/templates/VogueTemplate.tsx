@@ -192,7 +192,7 @@ function VogueShell({
             />
 
             {/* Kutipan pengantar + pesan resmi */}
-            <InvitationSection customMessage={data.customMessage} groomNick={groom?.nickname ?? groom?.name} brideNick={bride?.nickname ?? bride?.name} location={data.location} />
+            <InvitationSection customMessage={data.customMessage} groomNick={groom?.nickname ?? groom?.name} brideNick={bride?.nickname ?? bride?.name} location={data.location} invitedBy={data.invitedBy} />
 
             {groom?.name || bride?.name ? (
               <Couple groom={groom} bride={bride} />
@@ -586,11 +586,13 @@ function InvitationSection({
   groomNick,
   brideNick,
   location,
+  invitedBy,
 }: {
   customMessage?: string;
   groomNick?: string;
   brideNick?: string;
   location?: string;
+  invitedBy?: string;
 }) {
   return (
     <section className="border-t border-[#DCD8CE] bg-[#F9F8F3] py-24">
@@ -631,6 +633,9 @@ function InvitationSection({
             Kehadiran serta doa restu Anda adalah kehormatan tertinggi dan hadiah
             terindah yang menyempurnakan langkah awal petualangan abadi kami.
           </p>
+          {invitedBy && (
+            <p className="text-sm font-medium text-[#111111]">{invitedBy}</p>
+          )}
 
           {location && (
             <div className="grid grid-cols-2 gap-6 border-t border-[#DCD8CE] pt-4 text-xs uppercase tracking-[0.2em]">

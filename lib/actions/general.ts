@@ -18,6 +18,8 @@ const generalSchema = z.object({
     .toLowerCase()
     .regex(/^[a-z0-9-]+$/, "Hanya huruf kecil, angka, dan tanda hubung"),
   customMessage: z.string().max(500).trim().optional(),
+  // Nama/keluarga yang mengundang (opsional) — ditampilkan di penutup undangan.
+  invitedBy: z.string().max(200).trim().optional(),
   // Kutipan (judul / isi / sumber) — bebas dirubah sesuai kepercayaan.
   // Kosong = pakai bawaan template (mis. Ar-Rum: 21 untuk Wayang).
   quoteTitle: z.string().max(120).trim().optional(),
@@ -32,6 +34,7 @@ export type GeneralState = {
     eventName?: string[];
     slug?: string[];
     customMessage?: string[];
+    invitedBy?: string[];
     quoteTitle?: string[];
     quoteText?: string[];
     quoteSource?: string[];
@@ -53,6 +56,7 @@ export async function saveGeneralSettings(
     eventName: formData.get("eventName"),
     slug: formData.get("slug"),
     customMessage: formData.get("customMessage"),
+    invitedBy: formData.get("invitedBy"),
     quoteTitle: formData.get("quoteTitle"),
     quoteText: formData.get("quoteText"),
     quoteSource: formData.get("quoteSource"),
@@ -65,7 +69,7 @@ export async function saveGeneralSettings(
     return { errors: result.error.flatten().fieldErrors };
   }
 
-  const { eventName, slug, customMessage, quoteTitle, quoteText, quoteSource } = result.data;
+  const { eventName, slug, customMessage, invitedBy, quoteTitle, quoteText, quoteSource } = result.data;
   // Checkbox tidak dikirim saat tidak dicentang → "off"
   const quoteHidden = !result.data.quoteHidden;
 
@@ -112,6 +116,7 @@ export async function saveGeneralSettings(
         ...currentData,
         eventName,
         customMessage,
+        invitedBy,
         quoteTitle,
         quoteText,
         quoteSource,

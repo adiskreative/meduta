@@ -305,7 +305,7 @@ function RimbaShell({
         {data.videos && data.videos.length > 0 ? <Videos videos={data.videos} /> : null}
         <Rsvp invitationId={invitationId} guestName={guestName} gifts={gifts} />
         <Wishes invitationId={invitationId} wishes={wishes ?? []} />
-        <Closing brideName={brideName} groomName={groomName} photo={gatePhoto} />
+        <Closing brideName={brideName} groomName={groomName} photo={gatePhoto} invitedBy={data.invitedBy} />
       </main>
       <Footer />
       {gateOpen && <Navigation items={navItems} />}
@@ -1209,10 +1209,12 @@ function Closing({
   brideName,
   groomName,
   photo,
+  invitedBy,
 }: {
   brideName: string;
   groomName: string;
   photo: string;
+  invitedBy?: string;
 }) {
   return (
     <section className="relative isolate flex min-h-[560px] items-center overflow-hidden px-8 py-24 text-center text-[#EEF4EE]">
@@ -1247,6 +1249,11 @@ function Closing({
           Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i
           berkenan hadir dan memberikan doa restu.
         </p>
+        {invitedBy && (
+          <p className="mx-auto mt-4 max-w-lg text-sm font-medium text-[#E9D7A8]">
+            {invitedBy}
+          </p>
+        )}
         <p className="mt-8 font-serif text-2xl text-[#E9D7A8]">Wassalamu’alaikum Wr. Wb.</p>
       </div>
     </section>

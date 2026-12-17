@@ -190,6 +190,7 @@ function ClassicShell({
       <Footer
         groomName={groom?.name}
         brideName={bride?.name}
+        invitedBy={data.invitedBy}
       />
     </div>
   );
@@ -991,9 +992,11 @@ function Wishes({
 function Footer({
   groomName,
   brideName,
+  invitedBy,
 }: {
   groomName?: string;
   brideName?: string;
+  invitedBy?: string;
 }) {
   const initial = (s?: string) => (s?.trim() ? s.trim().charAt(0).toUpperCase() : "&");
   return (
@@ -1020,6 +1023,9 @@ function Footer({
         <p className="mt-3 font-[family-name:var(--font-serif-elegant)] text-sm italic text-emerald-100/80">
           Terima kasih atas doa &amp; kehadiran Anda
         </p>
+        {invitedBy && (
+          <p className="mt-2 text-sm font-medium text-emerald-50/90">{invitedBy}</p>
+        )}
         <p className="mt-8 text-[10px] uppercase tracking-[0.35em] text-emerald-200/50">
           © {new Date().getFullYear()} MEDUTA
         </p>

@@ -638,7 +638,7 @@ function SpotifyShell({
         ) : null}
 
         {/* ================= LYRICS / PESAN ================= */}
-        {data.customMessage ? (
+        {(data.customMessage || data.invitedBy) ? (
           <section id="sp-lyrics" className="mb-14">
             <div
               className="relative overflow-hidden rounded-2xl border p-8"
@@ -656,11 +656,13 @@ function SpotifyShell({
                   <Quote className="h-4 w-4" />
                   Synchronized Lyrics — Doa untuk Mempelai
                 </span>
-                <blockquote className="font-[family-name:var(--font-serif-elegant)] text-xl italic leading-relaxed text-white sm:text-2xl">
-                  &ldquo;{data.customMessage}&rdquo;
-                </blockquote>
+                {data.customMessage && (
+                  <blockquote className="font-[family-name:var(--font-serif-elegant)] text-xl italic leading-relaxed text-white sm:text-2xl">
+                    &ldquo;{data.customMessage}&rdquo;
+                  </blockquote>
+                )}
                 <p className="text-xs font-bold uppercase tracking-wider" style={{ color: GREEN }}>
-                  — Keluarga Besar Mempelai
+                  — {data.invitedBy || "Keluarga Besar Mempelai"}
                 </p>
               </div>
             </div>

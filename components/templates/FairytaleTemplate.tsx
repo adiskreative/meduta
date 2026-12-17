@@ -453,7 +453,7 @@ function FairytaleShell({
 
       <Wishes invitationId={invitationId} wishes={wishes} />
 
-      {data.customMessage ? <MessageSection text={data.customMessage} /> : null}
+      {(data.customMessage || data.invitedBy) ? <MessageSection text={data.customMessage} invitedBy={data.invitedBy} /> : null}
 
       <Footer groomName={groom?.name} brideName={bride?.name} />
 
@@ -1265,13 +1265,20 @@ function Wishes({
 /* ------------------------------------------------------------------ */
 /* 10. PESAN PENUTUP                                                   */
 /* ------------------------------------------------------------------ */
-function MessageSection({ text }: { text: string }) {
+function MessageSection({ text, invitedBy }: { text?: string; invitedBy?: string }) {
   return (
     <section className="relative px-4 py-20 text-center">
       <div className="ft-card ft-reveal mx-auto max-w-lg rounded-[40px] border-4 border-teal-200 p-8 shadow-2xl">
-        <p className="whitespace-pre-line font-[family-name:var(--font-serif-elegant)] text-lg italic leading-relaxed text-slate-800">
-          {text}
-        </p>
+        {text && (
+          <p className="whitespace-pre-line font-[family-name:var(--font-serif-elegant)] text-lg italic leading-relaxed text-slate-800">
+            {text}
+          </p>
+        )}
+        {invitedBy && (
+          <p className="mt-4 font-[family-name:var(--font-serif-elegant)] text-sm font-medium text-slate-700">
+            {invitedBy}
+          </p>
+        )}
       </div>
     </section>
   );

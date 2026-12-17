@@ -279,7 +279,7 @@ function BerkreativeShell({
         wishes={wishes}
       />
 
-      <Footer groomName={groom?.name} brideName={bride?.name} />
+      <Footer groomName={groom?.name} brideName={bride?.name} invitedBy={data.invitedBy} />
     </div>
   );
 }
@@ -892,9 +892,11 @@ function Wishes({
 function Footer({
   groomName,
   brideName,
+  invitedBy,
 }: {
   groomName?: string;
   brideName?: string;
+  invitedBy?: string;
 }) {
   return (
     <footer className="relative w-full overflow-hidden bg-gradient-to-b from-[#0b1030] via-[#1a0b2e] to-[#2d0a24] px-6 py-16 text-center text-white">
@@ -913,6 +915,9 @@ function Footer({
           {brideName ?? "Wanita"}
         </p>
         <p className="mt-3 text-sm text-white/70">Terima kasih atas doa &amp; kehadiran Anda</p>
+        {invitedBy && (
+          <p className="mt-2 text-sm font-medium text-white/85">{invitedBy}</p>
+        )}
         <p className="mt-8 text-xs tracking-[0.3em] text-fuchsia-300/60">© {new Date().getFullYear()} MEDUTA</p>
       </div>
     </footer>

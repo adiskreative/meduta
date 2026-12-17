@@ -221,7 +221,7 @@ function RubyShell({
 
         <Ucapan invitationId={invitationId} wishes={wishes} />
 
-        <Closing brideNick={brideNick} groomNick={groomNick} photo={closingPhoto} />
+        <Closing brideNick={brideNick} groomNick={groomNick} photo={closingPhoto} invitedBy={data.invitedBy} />
       </main>
 
       <RubyFooter />
@@ -1732,10 +1732,12 @@ function Closing({
   brideNick,
   groomNick,
   photo,
+  invitedBy,
 }: {
   brideNick: string;
   groomNick: string;
   photo?: string;
+  invitedBy?: string;
 }) {
   return (
     <section
@@ -1787,6 +1789,11 @@ function Closing({
           Merupakan suatu kebahagiaan dan kehormatan bagi kami, apabila
           Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kami.
         </p>
+        {invitedBy && (
+          <p className="rw-reveal rv-u mt-4 text-sm font-medium" style={{ color: RW.goldHi, transitionDelay: ".22s" }}>
+            {invitedBy}
+          </p>
+        )}
         <p className="rw-reveal rv-u mt-5 text-[11px] uppercase tracking-[.4em]" style={{ color: "rgba(243,212,118,.9)", transitionDelay: ".3s" }}>
           Hormat Kami
         </p>

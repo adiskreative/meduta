@@ -359,7 +359,7 @@ function GardenShell({
         wishes={wishes}
       />
 
-      <Footer groomName={groom?.name} brideName={bride?.name} />
+      <Footer groomName={groom?.name} brideName={bride?.name} invitedBy={data.invitedBy} />
     </div>
   );
 }
@@ -985,9 +985,11 @@ function Wishes({
 function Footer({
   groomName,
   brideName,
+  invitedBy,
 }: {
   groomName?: string;
   brideName?: string;
+  invitedBy?: string;
 }) {
   return (
     <footer className="relative w-full overflow-hidden bg-gradient-to-b from-emerald-900 to-[#043527] px-6 pb-44 pt-20 text-center text-emerald-50">
@@ -1018,6 +1020,9 @@ function Footer({
         <p className="mt-3 text-sm text-emerald-100/80">
           Terima kasih atas doa &amp; kehadiran Anda
         </p>
+        {invitedBy && (
+          <p className="mt-2 text-sm font-medium text-emerald-50/90">{invitedBy}</p>
+        )}
         <p className="mt-8 text-xs tracking-[0.3em] text-emerald-200/50">
           © {new Date().getFullYear()} MEDUTA
         </p>

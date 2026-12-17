@@ -5,6 +5,8 @@ export type InvitationData = {
   location?: string;
   locationMap?: string;
   customMessage?: string;
+  /** Nama/keluarga yang mengundang (ditampilkan di penutup undangan). Opsional. */
+  invitedBy?: string;
   /** Kutipan/quote di undangan — dapat diganti sesuai kepercayaan pasangan.
    *  Urutan prioritas: user → admin (data contoh template) → bawaan template. */
   quoteTitle?: string;

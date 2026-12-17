@@ -532,6 +532,12 @@ function WedflixShell({
                   }. Kami mengundang Anda menyaksikan episode bahagia kami — simpan tanggalnya dan saksikan langsung.`}
               </p>
 
+              {data.invitedBy && (
+                <p className="max-w-xl text-sm font-medium text-zinc-200 wf-fade-up" style={{ animationDelay: "0.52s" }}>
+                  {data.invitedBy}
+                </p>
+              )}
+
               <div
                 className="flex flex-wrap items-center gap-3 pt-1 wf-fade-up"
                 style={{ animationDelay: "0.6s" }}

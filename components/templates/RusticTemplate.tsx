@@ -270,7 +270,7 @@ function RusticShell({
 
           <WishesSection invitationId={invitationId} wishes={wishes} />
 
-          <Footer groomNick={groomNick} brideNick={brideNick} eventDate={eventDate} />
+          <Footer groomNick={groomNick} brideNick={brideNick} eventDate={eventDate} invitedBy={data.invitedBy} />
         </main>
       )}
 
@@ -1639,10 +1639,12 @@ function Footer({
   groomNick,
   brideNick,
   eventDate,
+  invitedBy,
 }: {
   groomNick?: string;
   brideNick?: string;
   eventDate?: string;
+  invitedBy?: string;
 }) {
   return (
     <footer className="relative overflow-hidden bg-[#241811] px-6 py-16 text-center text-[#F6EFE3]">
@@ -1677,6 +1679,9 @@ function Footer({
         <p className="mt-3 text-sm leading-relaxed text-[#F6EFE3]/60">
           Terima kasih atas doa &amp; kehadiran Anda
         </p>
+        {invitedBy && (
+          <p className="mt-2 text-sm font-medium text-[#F6EFE3]/80">{invitedBy}</p>
+        )}
 
         <div className="mt-8 flex items-center justify-center gap-3">
           <span className="h-px w-12 bg-[#B08D57]/50" />

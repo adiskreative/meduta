@@ -23,6 +23,7 @@ export default async function SharePanelPage({ params }: Props) {
     where: { shareToken: token },
     select: {
       slug: true,
+      data: true,
       guests: {
         orderBy: { createdAt: "desc" },
         select: { id: true, name: true, uniqueLink: true },
@@ -85,6 +86,15 @@ export default async function SharePanelPage({ params }: Props) {
           shareToken={token}
           invitationSlug={invitation.slug}
           appUrl={appUrl}
+          coupleNames={(() => {
+            const d = (invitation.data ?? {}) as Record<string, unknown>;
+            const groom = (d.groom ?? {}) as Record<string, unknown>;
+            const bride = (d.bride ?? {}) as Record<string, unknown>;
+            const groomName = (typeof groom.nickname === "string" && groom.nickname) || (typeof groom.name === "string" && groom.name) || "";
+            const brideName = (typeof bride.nickname === "string" && bride.nickname) || (typeof bride.name === "string" && bride.name) || "";
+            const names = [groomName, brideName].filter(Boolean);
+            return names.length > 0 ? names.join(" & ") : undefined;
+          })()}
         />
 
         <ShareGuestsForm

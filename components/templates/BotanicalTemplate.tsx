@@ -397,7 +397,7 @@ function BotanicalShell({
         wishes={wishes}
       />
 
-      <Footer groomName={groom?.name} brideName={bride?.name} />
+      <Footer groomName={groom?.name} brideName={bride?.name} invitedBy={data.invitedBy} />
     </div>
   );
 }
@@ -1054,9 +1054,11 @@ const GATE_FALLBACK_BG =
 function Footer({
   groomName,
   brideName,
+  invitedBy,
 }: {
   groomName?: string;
   brideName?: string;
+  invitedBy?: string;
 }) {
   return (
     <footer className="relative w-full overflow-hidden bg-[#6B705C] px-6 py-16 text-center text-[#FAF7F2]">
@@ -1076,6 +1078,11 @@ function Footer({
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#E2DAD0]">
           Kehadiran dan doa tulus Anda adalah kado terindah bagi pernikahan kami.
         </p>
+        {invitedBy && (
+          <p className="mx-auto mt-3 max-w-md text-sm font-medium text-[#FAF7F2]">
+            {invitedBy}
+          </p>
+        )}
 
         <p className="mt-6 font-[family-name:var(--font-serif-elegant)] text-2xl font-bold tracking-tight">
           {groomName ?? "Pria"}

@@ -455,7 +455,7 @@ export default function DimensiCintaTemplate(props: TemplateProps) {
       {props.data.gifts?.length ? <GiftsSection gifts={props.data.gifts} /> : null}
       <RsvpSection invitationId={props.invitationId} guestName={props.guestName} />
       <WishesSection invitationId={props.invitationId} wishes={props.wishes ?? []} />
-      <ClosingSection text={props.data.customMessage} />
+      <ClosingSection text={props.data.customMessage} invitedBy={props.data.invitedBy} />
       <Footer groomName={props.data.groom?.name} brideName={props.data.bride?.name} />
       <FloatingControls music={props.data.musicUrl ? music : undefined} />
     </div>
@@ -1240,7 +1240,7 @@ function WishesSection({ invitationId, wishes }: { invitationId: string; wishes:
 /* ------------------------------------------------------------------ */
 /* Penutup & footer                                                    */
 /* ------------------------------------------------------------------ */
-function ClosingSection({ text }: { text?: string }) {
+function ClosingSection({ text, invitedBy }: { text?: string; invitedBy?: string }) {
   return (
     <section className="relative z-10 px-5 pb-24 pt-10 text-center">
       <div className="dc-reveal mx-auto max-w-2xl">
@@ -1249,6 +1249,11 @@ function ClosingSection({ text }: { text?: string }) {
           {text ??
             "Merupakan suatu kehormatan bagi kami apabila Anda berkenan hadir dan memberikan doa restu."}
         </p>
+        {invitedBy && (
+          <p className="mt-4 font-[family-name:var(--font-serif-elegant)] text-base font-medium text-white/90">
+            {invitedBy}
+          </p>
+        )}
         <p className="mt-6 font-[family-name:var(--font-script)] text-3xl text-[#f6d68a]">
           See you in our next chapter
         </p>
