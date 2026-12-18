@@ -51,6 +51,7 @@ const KEYS = [
   "ruby",
   "rimba-zamrud",
   "dimensi-cinta",
+  "lembaran-baru",
 ];
 
 function parseArgs() {

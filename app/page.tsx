@@ -22,8 +22,12 @@ import FacebookIcon from "@/components/icons/FacebookIcon";
 import TemplateSlider from "@/components/landing/TemplateSlider";
 import ContactForm from "@/components/landing/ContactForm";
 import Navbar from "@/components/landing/Navbar";
+import LiveCommunity from "@/components/landing/LiveCommunity";
 import Logo from "@/components/Logo";
 import { auth } from "@/lib/auth";
+
+// Beranda menampilkan data komunitas langsung dari DB, jangan di-static cache.
+export const dynamic = "force-dynamic";
 
 const templates = [
   {
@@ -202,6 +206,13 @@ const templates = [
     image: "/design/roman/villa-chapel.webp",
     premium: true,
   },
+  {
+    key: "lembaran-baru",
+    name: "Lembaran Baru",
+    desc: "Gaya buku editorial hangat seperti membuka lembaran baru: sampul elegan, penanda bab, foto pasangan berbingkai, dan nuansa kertas yang timeless.",
+    image: "https://images.unsplash.com/photo-1529636798458-92182e662485?w=600&q=70&auto=format&fit=crop",
+    premium: false,
+  },
 ];
 
 export const metadata: Metadata = {
@@ -319,6 +330,7 @@ export default async function Home() {
       <Hero />
       <Features />
       <Templates />
+      <LiveCommunity />
       <Steps />
       <Panduan />
       <Tentang />
